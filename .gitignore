@@ -1,0 +1,48 @@
+# Generated files, dependencies and local runtimes
+node_modules/
+dist/
+runtime/
+.vite/
+*.tsbuildinfo
+__pycache__/
+
+# Local records and server state
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.pid
+.lock
+backup/
+backups/
+
+# Credentials and machine-specific configuration
+password
+*login*.txt
+.env
+.env.*
+*.pem
+*.key
+
+# Local development materials
+/work/
+/outputs/
+/UI.pptx
+~$*
+.DS_Store
+
+dist-public/
+*.csv
+*.tsv
+*.sqlite.*
+*.sql
+*.bak
+*.zip
+*.xlsx
+*.p12
+*.conf
+.ssh/
+key_*
