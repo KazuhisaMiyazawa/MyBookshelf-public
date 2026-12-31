@@ -1,7 +1,8 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
-const books=JSON.parse(readFileSync('books.json','utf8'))
+const source=readFileSync('books.json','utf8')
+const books=JSON.parse(source)
 const strings=['title','author','isbn','asin','date','ndc']
 const flags=['ebook','paper','loan','isRead']
 const keys=[...strings,...flags,'rating'].sort()
@@ -12,4 +13,4 @@ for(const b of books){
   assert(flags.every(k=>typeof b[k]==='boolean'))
   assert(Number.isInteger(b.rating) && b.rating>=0 && b.rating<=5)
 }
-writeFileSync('dist-public/books.json',JSON.stringify(books)+'\n')
+writeFileSync('dist-public/books.json',source)

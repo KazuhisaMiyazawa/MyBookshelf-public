@@ -33,7 +33,8 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
   put.run('hidden',JSON.stringify({...book,id:'hidden',title:'旧非公開',isPublic:false}))
   put.run('shown',JSON.stringify({...book,id:'shown',title:'旧公開',isPublic:true}))
   db.close()
-  const output=()=>JSON.parse(execFileSync(process.execPath,['export-books.mjs'],opts))
+  const raw=()=>execFileSync(process.execPath,['export-books.mjs'],opts).toString()
+  const output=()=>JSON.parse(raw())
   const all=async()=>await (await fetch(origin+'/api/books')).json()
   async function save(body,status=200){
     const r=await fetch(origin+'/api/books',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -42,9 +43,16 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
   }
   const expected=[fields,fields,{...fields,title:'旧非公開'},{...fields,title:'旧公開'}]
   assert.deepEqual(output(),expected)
+  const lines=()=>raw().trimEnd().split('\n').slice(1,-1)
+  const before=lines()
+  assert.equal(before.length,expected.length)
   const added=await save({...book,title:'新規'})
+  const appended=lines()
+  assert.equal(appended.length,before.length+1)
+  assert.deepEqual(appended.slice(0,-1),before)
   assert.ok(!('isPublic' in added))
   await save({...book,id:'hidden',title:'編集済',isPublic:false,isRead:true})
+  assert.deepEqual(lines().flatMap((line,i)=>line===appended[i]?[]:[i]),[2])
   expected[2]={...fields,title:'編集済',isRead:true}
   assert.deepEqual(output(),[...expected,{...fields,title:'新規'}])
   const rows=await all()

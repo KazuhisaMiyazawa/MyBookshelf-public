@@ -32,6 +32,10 @@ npm start
 
 管理環境では `node export-books.mjs` の出力を一時ファイルに保存し、正常終了後に差分がある場合だけ `books.json` を更新します。過去の書誌情報はGit履歴に残ります。
 
+## 公開データの並び順
+
+`books.json` は登録順（SQLiteの `rowid` 昇順）で1冊ずつ改行します。2冊目以降は行頭にカンマを置くため、末尾に追加しても前の本の行は変わりません。画面ではNDC番号、著者名、タイトルの順に並べ替えます。
+
 ## GitHub Pages
 
 main へのプッシュで GitHub Actions が Node.js 24 上で `npm ci`、`npm test`、`npm run build:public` を順に実行します。公開項目と型を検査してから `dist-public/` だけを配信します。手動実行も可能です。

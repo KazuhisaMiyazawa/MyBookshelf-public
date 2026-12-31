@@ -1,1 +1,5 @@
-[{"title":"流体力学の数値計算法","author":"藤井孝蔵 著","isbn":"9784130628020","asin":"","date":"1994.3","ndc":"501.23","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":false},{"title":"コンピュータによる熱移動と流れの数値解析","author":"スハス・V.パタンカー 著,水谷幸夫, 香月正司 共訳","isbn":"9784627911901","asin":"","date":"1985.2","ndc":"426.3","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":false},{"title":"Team Geek : Googleのギークたちはいかにしてチームを作るのか","author":"Brian W.Fitzpatrick, Ben Collins-Sussman 著,角征典 訳","isbn":"9784873116303","asin":"","date":"2013.7","ndc":"007.61","rating":4,"ebook":false,"paper":true,"loan":false,"isRead":false}]
+[
+  {"title":"流体力学の数値計算法","author":"藤井孝蔵 著","isbn":"9784130628020","asin":"","date":"1994.3","ndc":"501.23","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":false}
+, {"title":"コンピュータによる熱移動と流れの数値解析","author":"スハス・V.パタンカー 著,水谷幸夫, 香月正司 共訳","isbn":"9784627911901","asin":"","date":"1985.2","ndc":"426.3","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":false}
+, {"title":"Team Geek : Googleのギークたちはいかにしてチームを作るのか","author":"Brian W.Fitzpatrick, Ben Collins-Sussman 著,角征典 訳","isbn":"9784873116303","asin":"","date":"2013.7","ndc":"007.61","rating":4,"ebook":false,"paper":true,"loan":false,"isRead":false}
+]

@@ -21,4 +21,6 @@ const books = rows.map(({data})=>JSON.parse(data))
   out.isRead=b.isRead===true
   return out
 })
-process.stdout.write(JSON.stringify(books)+'\n')
+// Prefix separators so appending a book leaves all existing lines intact.
+const lines=books.map((book,i)=>(i===0?'  ':', ')+JSON.stringify(book))
+process.stdout.write(['[',...lines,']'].join('\n')+'\n')
