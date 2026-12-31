@@ -18,6 +18,7 @@ const books = rows.map(({data})=>JSON.parse(data))
     if(typeof b[field]!=='boolean')throw Error('Invalid '+field)
     out[field]=b[field]
   }
+  out.isRead=b.isRead===true
   return out
 })
 process.stdout.write(JSON.stringify(books)+'\n')

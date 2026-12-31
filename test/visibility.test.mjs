@@ -24,11 +24,11 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
     if(server.exitCode===null){const exit=once(server,'exit');server.kill();await exit}
   })
   await once(server.stdout,'data')
-  const fields={title:'既存',author:'著者',isbn:'',asin:'',date:'',ndc:'007',rating:3,ebook:true,paper:false,loan:false}
+  const fields={title:'既存',author:'著者',isbn:'',asin:'',date:'',ndc:'007',rating:3,ebook:true,paper:false,loan:false,isRead:false}
   const book={...fields,memo:'秘密'}
   const db=new DatabaseSync(env.DB_FILE)
   const put=db.prepare('INSERT INTO books VALUES (?,?)')
-  put.run('old',JSON.stringify({...book,id:'old'}))
+  put.run('old',JSON.stringify({...book,id:'old',isRead:undefined}))
   put.run('invalid',JSON.stringify({...book,id:'invalid',isPublic:'false'}))
   put.run('hidden',JSON.stringify({...book,id:'hidden',title:'旧非公開',isPublic:false}))
   put.run('shown',JSON.stringify({...book,id:'shown',title:'旧公開',isPublic:true}))
@@ -44,10 +44,13 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
   assert.deepEqual(output(),expected)
   const added=await save({...book,title:'新規'})
   assert.ok(!('isPublic' in added))
-  await save({...book,id:'hidden',title:'編集済',isPublic:false})
-  expected[2]={...fields,title:'編集済'}
+  await save({...book,id:'hidden',title:'編集済',isPublic:false,isRead:true})
+  expected[2]={...fields,title:'編集済',isRead:true}
   assert.deepEqual(output(),[...expected,{...fields,title:'新規'}])
   const rows=await all()
+  assert.equal(rows.find(b=>b.id==='hidden').isRead,true)
+  await save({...book,id:'hidden',title:'編集済',isRead:false})
+  assert.equal(output()[2].isRead,false)
   assert.equal(rows.length,5)
   assert.ok(rows.every(b=>b.memo==='秘密' && !('isPublic' in b)))
 })

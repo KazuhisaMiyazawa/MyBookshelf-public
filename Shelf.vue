@@ -72,7 +72,7 @@ const sectionCounts=computed(()=>{
 <template v-for="(b,i) in visible" :key="b.id">
 <h2 v-if="i===0 || visible[i-1].ndc!==b.ndc" class="divider">{{caption(b.ndc)}}<span>{{sectionCounts.get(b.ndc)}}冊</span></h2>
 <button class="columns book" @click="emit('select',b)">
-<span :title="b.title">{{b.title}}</span>
+<span :class="{read:b.isRead}" :title="b.title">{{b.title}}</span>
 <span :title="b.author">{{b.author||'—'}}</span>
 <span :title="b.date">{{b.date||'—'}}</span>
 </button>
@@ -83,7 +83,7 @@ const sectionCounts=computed(()=>{
 <small class="credit">分類データ　<a href="https://www.jla.or.jp/committees/bunrui/ndc-data/" target="_blank" rel="noopener">日本図書館協会 NDC第9版</a>（CC BY・名称を抽出し表記を調整）</small>
 </template>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#213c38;font:15px/1.8 system-ui}header,footer,nav button{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:white;padding:16px 6%;border-bottom:1px solid #dde5df}strong{font: bold 24px Georgia}i{color:#207768;font-style:normal}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:9px;padding:9px 14px}button{background:transparent;cursor:pointer}button:hover,.active{background:#dfede6}.primary{color:white;background:#146457;padding:10px 20px}.primary:hover{background:#084b42}main{display:grid;grid-template-columns:250px 1fr;gap:6%;max-width:1200px;margin:38px auto;padding:0 4%}small{display:block;letter-spacing:2px;margin:18px 12px 8px;color:#627872}nav button{width:100%;white-space:nowrap;font-size:14px}span{margin-left:auto;color:#5f766e}code{color:#82724f;font-size:13px}h1,h2{line-height:1.4}em{font:15px system-ui;color:#64776b}input:not([type=checkbox]),textarea{background:white;border:1px solid #d6dfda;width:100%;display:block;margin:3px 0 14px}.empty,dialog{background:white;border:1px solid #dde5df;border-radius:15px}.empty{text-align:center;padding:70px 10px;color:#60746e}.empty h2{color:#203d36}.empty button{margin-top:22px}section{min-width:0;overflow-wrap:anywhere}dialog{width:min(95%,540px);color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#142f2e66}dialog h2{margin-top:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.star{color:#b9771f;font-size:24px;padding:4px}p,.danger{color:#ac4332}.danger{margin-right:auto}footer{justify-content:flex-end}pre{white-space:pre-wrap;font:inherit;background:#f6f6ef;padding:16px}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#213c38;font:15px/1.8 system-ui}header,footer,nav button{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:white;padding:16px 6%;border-bottom:1px solid #dde5df}strong{font: bold 24px Georgia}i{color:#207768;font-style:normal}button,input,textarea{font:inherit;color:inherit;border:0;border-radius:9px;padding:9px 14px}button{background:transparent;cursor:pointer}button:hover,.active{background:#dfede6}.primary{color:white;background:#146457;padding:10px 20px}.primary:hover{background:#084b42}main{display:grid;grid-template-columns:250px 1fr;gap:6%;max-width:1200px;margin:38px auto;padding:0 4%}small{display:block;letter-spacing:2px;margin:18px 12px 8px;color:#627872}nav button{width:100%;white-space:nowrap;font-size:14px}span{margin-left:auto;color:#5f766e}code{color:#82724f;font-size:13px}h1,h2{line-height:1.4}em{font:15px system-ui;color:#64776b}input:not([type=checkbox]):not([type=radio]),textarea{background:white;border:1px solid #d6dfda;width:100%;display:block;margin:3px 0 14px}.empty,dialog{background:white;border:1px solid #dde5df;border-radius:15px}.empty{text-align:center;padding:70px 10px;color:#60746e}.empty h2{color:#203d36}.empty button{margin-top:22px}section{min-width:0;overflow-wrap:anywhere}dialog{width:min(95%,540px);color:inherit;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#142f2e66}dialog h2{margin-top:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.star{color:#b9771f;font-size:24px;padding:4px}p,.danger{color:#ac4332}.danger{margin-right:auto}footer{justify-content:flex-end}pre{white-space:pre-wrap;font:inherit;background:#f6f6ef;padding:16px}
 @media(max-width:760px){main{display:block;margin:18px auto}nav{display:flex;overflow:auto}nav small{display:none}strong{font-size:19px}.primary{padding:9px 12px}.empty{padding:36px 8px}dialog{padding:16px}footer{gap:2px}footer button{padding:7px}}
 main{grid-template-columns:324px minmax(0,1fr);gap:4%}
 nav{max-height:calc(100vh - 145px);overflow:auto;position:sticky;top:18px;align-self:start}
@@ -118,7 +118,9 @@ output{display:block;font-size:13px;margin:-8px 0 12px}
 .divider span{white-space:nowrap;color:inherit;font-variant-numeric:tabular-nums}
 .divider{display:flex;align-items:center;gap:8px;margin:0;padding:6px 12px;background:#e2eee7;color:#20554a;font-size:13px}
 .book{border-bottom:1px solid #edf0eb}
-.book span:first-child{font-weight:550}
+.book span:first-child{font-weight:550;color:#999999}
+.book span:first-child.read{color:#000000}
+input[type=radio]{accent-color:#146457}
 .book:hover,.book:focus-visible{background:#eff7f3}
 @media(max-width:850px){
  nav:not(.expanded){display:none}

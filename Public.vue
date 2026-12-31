@@ -19,7 +19,7 @@ function open(book:ShelfBook){selected.value=book;modal.value?.showModal()}
 </Shelf>
 <dialog ref="modal">
 <article v-if="selected">
-<small>{{caption(selected.ndc)}}</small>
+<small>{{selected.isRead ? "読了" : "積読"}}　{{caption(selected.ndc)}}</small>
 <h2>{{selected.title}}</h2>
 <div>{{selected.author}}　{{selected.date}}</div>
 <div class="star" v-if="selected.rating">{{'★'.repeat(selected.rating)}}</div>

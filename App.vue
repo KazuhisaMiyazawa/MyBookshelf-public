@@ -93,7 +93,7 @@ async function chooseHit(hit:Hit){
  }
  if(seq===token)notice.value=source.value+'の書誌情報を反映しました。'+(b.asin?'':'ASINは確認できませんでした。')
 }
-const blank=()=>({id:'',title:'',author:'',isbn:'',asin:'',date:'',ndc:'',memo:'',rating:0,ebook:true,paper:false,loan:false})
+const blank=()=>({id:'',title:'',author:'',isbn:'',asin:'',date:'',ndc:'',memo:'',rating:0,ebook:true,paper:false,loan:false,isRead:false})
 type Book=ReturnType<typeof blank>
 const books=ref<Book[]>([]), draft=ref(blank()), selected=ref<Book>(), modal=ref<HTMLDialogElement>(),editing=ref(false),error=ref(''),query=ref(''),group=ref(''),busy=ref(false)
 import Shelf from './Shelf.vue'
@@ -153,14 +153,18 @@ async function save(remove=false){
 <label><input type="checkbox" v-model="draft.ebook"> 電子版</label>　
 <label><input type="checkbox" v-model="draft.paper"> 紙の本</label>　
 <label><input type="checkbox" v-model="draft.loan"> 図書館貸出</label>
-<p>登録した本はすべて公開用の一覧に載ります。読書メモは自宅版だけに表示されます。</p>
+<div role="radiogroup" aria-label="読書状況">読書状況　
+<label><input type="radio" name="reading" v-model="draft.isRead" :value="false"> 積読</label>　
+<label><input type="radio" name="reading" v-model="draft.isRead" :value="true"> 読了</label>
+</div>
+<p>登録した本は読書状況も含めて公開されます。読書メモは自宅版だけに表示されます。</p>
 <div>評価 <button type="button" class="star" v-for="n in 5" :key="n" @click="draft.rating=draft.rating===n?0:n">{{n<=draft.rating?'★':'☆'}}</button></div>
 <label>読書メモ<textarea rows="3" v-model="draft.memo"></textarea></label>
 <p v-if="error">{{error}}</p>
 <footer><button type="button" v-if="draft.id" class="danger" @click="save(true)">削除</button><button type="button" @click="selected?editing=false:modal?.close()">キャンセル</button><button class="primary" :disabled="busy||loading">保存</button></footer>
 </form>
 <article v-else-if="selected">
-<small>{{caption(selected.ndc)}}　{{selected.ebook?'電子版 ':''}}{{selected.paper?'紙の本 ':''}}{{selected.loan?'図書館貸出':''}}</small>
+<small>{{selected.isRead ? "読了" : "積読"}}　{{caption(selected.ndc)}}　{{selected.ebook?'電子版 ':''}}{{selected.paper?'紙の本 ':''}}{{selected.loan?'図書館貸出':''}}</small>
 <h2>{{selected.title}}</h2>{{selected.author}}　{{selected.date}}
 <div class="star">{{'★'.repeat(selected.rating)}}</div>
 ISBN　{{selected.isbn||'—'}}<div v-if="selected.asin">ASIN　{{selected.asin}}</div>

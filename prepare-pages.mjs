@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 
 const books=JSON.parse(readFileSync('books.json','utf8'))
 const strings=['title','author','isbn','asin','date','ndc']
-const flags=['ebook','paper','loan']
+const flags=['ebook','paper','loan','isRead']
 const keys=[...strings,...flags,'rating'].sort()
 assert(Array.isArray(books))
 for(const b of books){
