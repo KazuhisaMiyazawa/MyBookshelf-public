@@ -1,0 +1,11 @@
+# Copy to pi.conf on the server only. Use shell assignments.
+BOOKSHELF_LAN=eth0
+BOOKSHELF_HOST=bookshelf.example
+PUBLISH_REPO=git@github.com:OWNER/REPOSITORY.git
+PUBLISH_KEY="$HOME/.ssh/example_deploy_key"
+PUBLISH_NAME="Bookshelf"
+PUBLISH_EMAIL="OWNER@users.noreply.github.com"
+BACKUP_REMOTE="dropbox:example-backups"
+RCLONE_BIN="$HOME/.local/bin/rclone"
+# Set NODE_RUNNER to an absolute executable path for a custom runtime.
+NODE_RUNNER=/usr/bin/node

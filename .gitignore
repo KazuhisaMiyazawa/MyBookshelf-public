@@ -46,3 +46,8 @@ dist-public/
 *.conf
 .ssh/
 key_*
+
+/pi.conf
+/publish.lock
+*.bundle
+*.sqlite-journal
