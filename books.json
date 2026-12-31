@@ -10,4 +10,6 @@
 , {"title":"解析塾秘伝ゴムの有限要素法の学び方! : 超弾性体の基礎理論と実践","author":"石川覚志 著,CAE懇話会解析塾テキスト編集グループ 監修","authorKana":"イシカワサトシ","isbn":"9784526074851","asin":"","date":"2015.12","ndc":"501.341","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
 , {"title":"Vue.js入門 : 基礎から実践アプリケーション開発まで","author":"川口和也, 喜多啓介, 野田陽平, 手島拓也, 片山真也 著","authorKana":"カワグチカズヤ","isbn":"9784297100919","asin":"","date":"2018.10","ndc":"007.64","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
 , {"title":"初めてのTypeScript : 型安全なJavaScriptでWeb開発を加速する","author":"Josh Goldberg 著,今村謙士 監訳,原隆文 訳","authorKana":"","isbn":"9784814400362","asin":"","date":"2023.6","ndc":"007.64","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"独習PHP","author":"山田祥寛 著","authorKana":"ヤマダヨシヒロ","isbn":"9784798168494","asin":"","date":"2021.6","ndc":"007.64","rating":0,"ebook":false,"paper":true,"loan":false,"isRead":false}
+, {"title":"伝わるコードレビュー : 開発チームの生産性を高める「上手な伝え方」の教科書","author":"鳥井雪, 久保優子, 諸永彩夏 著,島田浩二 監修","authorKana":"トリイユキ","isbn":"9784798186009","asin":"","date":"2025.4","ndc":"007.63","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":true}
 ]
