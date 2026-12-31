@@ -7,7 +7,7 @@ db.close()
 const books = rows.map(({data})=>JSON.parse(data))
 .map(b=>{
   const out={}
-  for(const field of ['title','author','isbn','asin','date','ndc']){
+  for(const field of ['title','author','authorKana','isbn','asin','date','ndc']){
     const v=b[field]??''
     if(typeof v!=='string') throw Error('Invalid '+field)
     out[field]=v

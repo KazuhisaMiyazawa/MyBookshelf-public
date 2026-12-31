@@ -8,7 +8,7 @@ export function isbn13(value:string){
  return /^97[89]\d{10}$/.test(s)&&digit(s.slice(0,12))===+s[12]?s:''
 }
 function digit(s:string){return (10-[...s].reduce((a,c,i)=>a+Number(c)*(i%2?3:1),0)%10)%10}
-export type Hit={title:string,author:string,date:string,ndc:string,isbn:string,asin:string,publisher:string}
+export type Hit={title:string,author:string,authorKana:string,date:string,ndc:string,isbn:string,asin:string,publisher:string}
 function asinOf(values:string[]){
  const ids=[...new Set(values.map(v=>v.trim().toUpperCase()).filter(v=>/^[A-Z0-9]{10}$/.test(v)))]
  return ids.length===1?ids[0]:''
@@ -28,7 +28,13 @@ export function parse(xml:string,key:string){
  const ndc=tags('dc:subject').filter(e=>/:NDC(10|9|8)?$/.test(e.getAttribute('xsi:type')||'')).map(e=>e.textContent?.trim()).find(v=>v&&/^\d{1,3}(\.\d+)?$/.test(v))||''
  const title=[first('dc:title')||first('title'),first('dcndl:volume')].filter(Boolean).join(' ')
  const author=first('description').match(/責任表示：([^<]+)/)?.[1]||tags('dc:creator').map(e=>e.textContent).join('、')||first('author')
- return title?[{title,author,isbn,asin,publisher,date:first('dcterms:issued')||first('dc:date'),ndc}]:[]
+ const creators=tags('dc:creator')
+ const readings=tags('dcndl:creatorTranscription')
+ const norm=(s:string)=>s.normalize('NFKC').replace(/,\s*(?:pub\.\s*)?\d{4}.*$/,'').replace(/[\s,、]/g,'')
+ const name=norm(creators[0]?.textContent||'')
+ const reading=readings.length===creators.length?norm(first('dcndl:creatorTranscription')):''
+ const authorKana=name&&norm(author).startsWith(name)&&/^[ぁ-ゖァ-ヺー・]+$/.test(reading)?reading:''
+ return title?[{title,author,authorKana,isbn,asin,publisher,date:first('dcterms:issued')||first('dc:date'),ndc}]:[]
  })
  if(key)rows.sort((a,b)=>Object.values(b).filter(Boolean).length-Object.values(a).filter(Boolean).length||b.title.length-a.title.length)
  const total=Number(doc.getElementsByTagName('openSearch:totalResults')[0]?.textContent||0)
@@ -51,5 +57,5 @@ export function library(body:string,key:string):Hit|undefined{
  if(!title)return
  const author=(book.authors||[]).map((a:{name:string})=>a.name).filter(Boolean).join('、')
  const asin=asinOf(['amazon','asin','amazon_jp'].flatMap(k=>book.identifiers?.[k]||[]))
- return {isbn:key,asin,publisher:book.publishers?.[0]?.name||'',title:[title,book.subtitle].filter(Boolean).join('　'),author,date:book.publish_date||'',ndc:''}
+ return {isbn:key,asin,publisher:book.publishers?.[0]?.name||'',title:[title,book.subtitle].filter(Boolean).join('　'),author,authorKana:'',date:book.publish_date||'',ndc:''}
 }

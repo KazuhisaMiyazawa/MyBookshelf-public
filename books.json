@@ -1,6 +1,13 @@
 [
-  {"title":"流体力学の数値計算法","author":"藤井孝蔵 著","isbn":"9784130628020","asin":"","date":"1994.3","ndc":"501.23","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":true}
-, {"title":"コンピュータによる熱移動と流れの数値解析","author":"スハス・V.パタンカー 著,水谷幸夫, 香月正司 共訳","isbn":"9784627911901","asin":"","date":"1985.2","ndc":"426.3","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":true}
-, {"title":"Team Geek : Googleのギークたちはいかにしてチームを作るのか","author":"Brian W.Fitzpatrick, Ben Collins-Sussman 著,角征典 訳","isbn":"9784873116303","asin":"","date":"2013.7","ndc":"007.61","rating":4,"ebook":false,"paper":true,"loan":false,"isRead":true}
-, {"title":"トコトンやさしいゴムの本","author":"ゴムと生活研究会 編著,奈良功夫 監修","isbn":"9784526066610","asin":"","date":"2011.3","ndc":"578.2","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+  {"title":"流体力学の数値計算法","author":"藤井孝蔵 著","authorKana":"フジイコウゾウ","isbn":"9784130628020","asin":"","date":"1994.3","ndc":"501.23","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":true}
+, {"title":"コンピュータによる熱移動と流れの数値解析","author":"スハス・V.パタンカー 著,水谷幸夫, 香月正司 共訳","authorKana":"","isbn":"9784627911901","asin":"","date":"1985.2","ndc":"426.3","rating":5,"ebook":false,"paper":true,"loan":false,"isRead":true}
+, {"title":"Team Geek : Googleのギークたちはいかにしてチームを作るのか","author":"Brian W.Fitzpatrick, Ben Collins-Sussman 著,角征典 訳","authorKana":"","isbn":"9784873116303","asin":"","date":"2013.7","ndc":"007.61","rating":4,"ebook":false,"paper":true,"loan":false,"isRead":true}
+, {"title":"トコトンやさしいゴムの本","author":"ゴムと生活研究会 編著,奈良功夫 監修","authorKana":"ゴムトセイカツケンキュウカイ","isbn":"9784526066610","asin":"","date":"2011.3","ndc":"578.2","rating":5,"ebook":false,"paper":false,"loan":true,"isRead":true}
+, {"title":"基礎からのOpenSCAD : 部品をプログラミングでつくる! : 「Windows/Mac/Linux」用オープンソース「3D-CADソフト」","author":"nekosan 著,I O編集部 編集","authorKana":"","isbn":"9784777519613","asin":"","date":"2016.7","ndc":"501.8","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"トコトンやさしいゴム材料の本","author":"伊藤眞義 著","authorKana":"イトウマサヨシ","isbn":"9784526080272","asin":"","date":"2019.12","ndc":"578.2","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"ゴム技術入門","author":"日本ゴム協会編集委員会 編著","authorKana":"ニホンゴムキョウカイ","isbn":"9784621073933","asin":"","date":"2004.3","ndc":"578.2","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"ゴムの摩擦と摩耗の物理像","author":"深堀美英 著","authorKana":"フカホリヨシヒデ","isbn":"9784910227047","asin":"","date":"2021.1","ndc":"578.2","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"解析塾秘伝ゴムの有限要素法の学び方! : 超弾性体の基礎理論と実践","author":"石川覚志 著,CAE懇話会解析塾テキスト編集グループ 監修","authorKana":"イシカワサトシ","isbn":"9784526074851","asin":"","date":"2015.12","ndc":"501.341","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"Vue.js入門 : 基礎から実践アプリケーション開発まで","author":"川口和也, 喜多啓介, 野田陽平, 手島拓也, 片山真也 著","authorKana":"カワグチカズヤ","isbn":"9784297100919","asin":"","date":"2018.10","ndc":"007.64","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
+, {"title":"初めてのTypeScript : 型安全なJavaScriptでWeb開発を加速する","author":"Josh Goldberg 著,今村謙士 監訳,原隆文 訳","authorKana":"","isbn":"9784814400362","asin":"","date":"2023.6","ndc":"007.64","rating":0,"ebook":false,"paper":false,"loan":true,"isRead":false}
 ]

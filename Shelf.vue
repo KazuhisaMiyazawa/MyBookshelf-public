@@ -29,11 +29,15 @@ function choose(key:string,branch:boolean){
 }
 function belongs(b:Book,g:string){return belongsTo(b.ndc,g)}
 const collator=new Intl.Collator('ja',{sensitivity:'accent',numeric:true})
+function authorKey(book:Book){
+ return (book.authorKana?.trim()||book.author).normalize('NFKC')
+  .replace(/[\s,、・]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+}
 function compareBooks(a:Book,b:Book){
  // Decimal digits describe subdivisions, so 501.341 precedes 501.8.
  const left=a.ndc||'~',right=b.ndc||'~'
  if(left!==right)return left<right?-1:1
- const x=a.author.trim(),y=b.author.trim()
+ const x=authorKey(a),y=authorKey(b)
  return Number(!x)-Number(!y)||collator.compare(x,y)||collator.compare(a.title,b.title)
 }
 const navOpen=ref(false)

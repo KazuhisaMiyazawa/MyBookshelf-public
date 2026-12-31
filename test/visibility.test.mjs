@@ -24,11 +24,11 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
     if(server.exitCode===null){const exit=once(server,'exit');server.kill();await exit}
   })
   await once(server.stdout,'data')
-  const fields={title:'既存',author:'著者',isbn:'',asin:'',date:'',ndc:'007',rating:3,ebook:true,paper:false,loan:false,isRead:false}
+  const fields={title:'既存',author:'著者',authorKana:'ちょしゃ',isbn:'',asin:'',date:'',ndc:'007',rating:3,ebook:true,paper:false,loan:false,isRead:false}
   const book={...fields,memo:'秘密'}
   const db=new DatabaseSync(env.DB_FILE)
   const put=db.prepare('INSERT INTO books VALUES (?,?)')
-  put.run('old',JSON.stringify({...book,id:'old',isRead:undefined}))
+  put.run('old',JSON.stringify({...book,id:'old',isRead:undefined,authorKana:undefined}))
   put.run('invalid',JSON.stringify({...book,id:'invalid',isPublic:'false'}))
   put.run('hidden',JSON.stringify({...book,id:'hidden',title:'旧非公開',isPublic:false}))
   put.run('shown',JSON.stringify({...book,id:'shown',title:'旧公開',isPublic:true}))
@@ -41,7 +41,7 @@ test('旧設定にかかわらず全冊を出力し、メモと内部IDは自宅
     assert.equal(r.status,status)
     return r.json()
   }
-  const expected=[fields,fields,{...fields,title:'旧非公開'},{...fields,title:'旧公開'}]
+  const expected=[{...fields,authorKana:''},fields,{...fields,title:'旧非公開'},{...fields,title:'旧公開'}]
   assert.deepEqual(output(),expected)
   const lines=()=>raw().trimEnd().split('\n').slice(1,-1)
   const before=lines()

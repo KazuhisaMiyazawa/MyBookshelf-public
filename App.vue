@@ -80,6 +80,7 @@ async function chooseHit(hit:Hit){
  const fields=['title','author','isbn','date','ndc'] as const
  if(fields.some(k=>b[k]&&b[k]!==hit[k])&&!confirm('書誌情報を選択した本の内容に置き換えますか？ 取得できない項目は空欄になります。評価・所蔵・メモは残ります。'))return
  const token=++seq
+ if(b.author!==hit.author||!b.authorKana)b.authorKana=hit.authorKana
  for(const k of fields)b[k]=hit[k]
  b.asin=hit.asin
  hits.value=[];total.value=0;page.value=1
@@ -93,7 +94,7 @@ async function chooseHit(hit:Hit){
  }
  if(seq===token)notice.value=source.value+'の書誌情報を反映しました。'+(b.asin?'':'ASINは確認できませんでした。')
 }
-const blank=()=>({id:'',title:'',author:'',isbn:'',asin:'',date:'',ndc:'',memo:'',rating:0,ebook:true,paper:false,loan:false,isRead:false})
+const blank=()=>({id:'',title:'',author:'',authorKana:'',isbn:'',asin:'',date:'',ndc:'',memo:'',rating:0,ebook:true,paper:false,loan:false,isRead:false})
 type Book=ReturnType<typeof blank>
 const books=ref<Book[]>([]), draft=ref(blank()), selected=ref<Book>(), modal=ref<HTMLDialogElement>(),editing=ref(false),error=ref(''),query=ref(''),group=ref(''),busy=ref(false)
 import Shelf from './Shelf.vue'
@@ -142,7 +143,8 @@ async function save(remove=false){
 </div>
 <div v-if="page>1||total>20" class="pages"><button type="button" v-if="page>1" @click="lookup(page-1)">‹ 前のページ</button><button type="button" v-if="total>page*20&&page<100" @click="lookup(page+1)">次のページ ›</button></div>
 <label>タイトル（必須）<input required v-model.trim="draft.title"></label>
-<label>著者<input v-model.trim="draft.author"></label>
+<label>著者<input v-model.trim="draft.author" @input="draft.authorKana=''"></label>
+<label>著者の読み仮名（公開・並べ替え用）<input v-model.trim="draft.authorKana" placeholder="例　いとうまさよし（共著は筆頭著者）"></label>
 <label>ISBN<input v-model.trim="draft.isbn" @input="draft.asin='';resetLookup()" placeholder="任意"></label>
 <div v-if="draft.asin">ASIN　{{draft.asin}}</div>
 <div class="pair">
