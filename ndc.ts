@@ -1,6 +1,10 @@
 // Derived from JLA NDC9 (CC BY), see README.md.
 import data from './ndc9.json'
-const names:Record<string,string>=data
+export const names:Record<string,string>={
+ ...data,
+ // NDC10 additions (JLA revision list, class 0)
+ '007.6079':'情報処理技術者試験'
+}
 export function caption(code:string){
  return code ? code+' '+label(code) : '未分類'
 }

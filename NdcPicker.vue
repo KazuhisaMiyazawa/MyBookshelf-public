@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import {computed,ref,nextTick} from 'vue'
-import {caption,label} from './ndc'
-import data from './ndc9.json'
+import {caption,label,names} from './ndc'
 
 const value=defineModel<string>({required:true})
 const dialog=ref<HTMLDialogElement>()
 const list=ref<HTMLElement>()
 const parent=ref('')
 const query=ref('')
-const codes=Object.keys(data).sort()
+const codes=Object.keys(names).sort()
 const children=new Map<string,string[]>()
 const parents=new Map<string,string>()
 for(const code of codes){
   let key=code.slice(0,-1).replace(/\.$/,'')
-  while(key&&!Object.hasOwn(data,key))key=key.slice(0,-1)
+  while(key&&!Object.hasOwn(names,key))key=key.slice(0,-1)
   parents.set(code,key)
   if(!children.has(key))children.set(key,[])
   children.get(key)!.push(code)

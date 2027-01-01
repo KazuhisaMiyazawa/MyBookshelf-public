@@ -105,4 +105,6 @@ Gitの公開データには読書メモがありません。Dropboxから復元�
 
 ## NDCデータの出典
 
-日本図書館協会の[NDCデータ（NDC8版および9版）](https://www.jla.or.jp/committees/bunrui/ndc-data/)から、[ndc9.ttl](https://www.jla.or.jp/wp/wp-content/uploads/2025/06/ndc9.zip)（CC BY）の数字・小数点で表された12,180件を抽出して `ndc9.json` を作成しました。区切り記号を「・」に変更し、不使用の2番号は参照先を表示します。第9版で名称が見つからない場合は、直近の上位分類と「名称未収録」を表示します。
+日本図書館協会の[NDCデータ（NDC8版および9版）](https://www.jla.or.jp/committees/bunrui/ndc-data/)から、[ndc9.ttl](https://www.jla.or.jp/wp/wp-content/uploads/2025/06/ndc9.zip)（CC BY）の数字・小数点で表された12,180件を抽出して `ndc9.json` を作成しました。区切り記号を「・」に変更し、不使用の2番号は参照先を表示します。
+
+[日本図書館協会のNDC第10版改訂箇所一覧（0類）](https://www.jla.or.jp/wp/wp-content/uploads/2025/06/NDC10_rev_list_0.pdf)をもとに、`ndc.ts` で「007.6079 情報処理技術者試験」を補っています。分類名が見つからない場合は、直近の上位分類と「名称未収録」を表示します。
