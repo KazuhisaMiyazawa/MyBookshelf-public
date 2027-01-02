@@ -149,7 +149,7 @@ async function save(remove=false){
 <div v-if="draft.asin">ASIN　{{draft.asin}}</div>
 <div class="pair">
 
-<label>出版日<input v-model.trim="draft.date" placeholder="例 2009/01/16"></label>
+<label>出版年月<input v-model.trim="draft.date" placeholder="例 2009.1"></label>
   <NdcPicker v-model="draft.ndc" />
 </div>
 <label><input type="checkbox" v-model="draft.ebook"> 電子版</label>　
